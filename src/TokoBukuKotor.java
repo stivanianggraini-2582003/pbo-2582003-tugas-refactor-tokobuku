@@ -1,11 +1,5 @@
 import java.util.ArrayList;
 
-// =====================================================================
-// TokoBukuKotor.java — program ini BERJALAN BENAR, tapi desainnya buruk.
-// Tugas Anda: refactor sampai memenuhi SOLID, dengan keluaran yang
-// SAMA PERSIS seperti sebelum di-refactor.
-// =====================================================================
-
 interface Produk {
     String getJudul();
     String getPenulis();
@@ -72,18 +66,6 @@ class Buku implements Produk {
     }
 }
 
-class EmailSender {
-    void kirim(String alamat, String isi) {
-        System.out.println("[EMAIL " + alamat + "] " + isi);
-    }
-}
-
-class FileRiwayat {
-    void simpan(String baris) {
-        System.out.println("[FILE riwayat.txt] " + baris);
-    }
-}
-
 class Toko {
     ArrayList<Buku> keranjang = new ArrayList<>();
     EmailSender email = new EmailSender();
@@ -114,7 +96,7 @@ class Toko {
     String keterangan(Buku b) {
         switch (b.jenis) {
             case "CETAK":
-                return b.getBeratGram() + " gram, ongkir " + formatRupiah(hitungOngkir(b));
+                return b.getBeratGram() + " gram, ongkir " + Rupiah.format(hitungOngkir(b));
             case "DIGITAL":
                 return b.ukuranMB + " MB, diskon 20%";
             case "AUDIO":
@@ -152,16 +134,16 @@ class Toko {
         int total = 0;
         for (Buku b : keranjang) {
             System.out.println(b.getJudul() + " (" + b.getPenulis() + ")");
-            System.out.println("  Harga       : " + formatRupiah(b.getHarga()));
+            System.out.println("  Harga       : " + Rupiah.format(b.getHarga()));
             System.out.println("  Keterangan  : " + keterangan(b));
-            System.out.println("  Harga akhir : " + formatRupiah(hargaAkhir(b)));
+            System.out.println("  Harga akhir : " + Rupiah.format(hargaAkhir(b)));
             total += hargaAkhir(b);
         }
         int bayar = totalBayar(metode, total);
         System.out.println("-----------------------------------------");
-        System.out.println("Total belanja : " + formatRupiah(total));
+        System.out.println("Total belanja : " + Rupiah.format(total));
         System.out.println("Metode bayar  : " + namaMetode(metode));
-        System.out.println("Total bayar   : " + formatRupiah(bayar));
+        System.out.println("Total bayar   : " + Rupiah.format(bayar));
 
         int totalBerat = 0;
         for (Buku b : keranjang) {
@@ -179,12 +161,8 @@ class Toko {
         }
         System.out.println("-----------------------------------------");
 
-        riwayat.simpan(pelanggan + ";" + keranjang.size() + " buku;" + formatRupiah(bayar));
-        email.kirim(alamatEmail, "Terima kasih " + pelanggan + ", total bayar " + formatRupiah(bayar));
-    }
-
-    String formatRupiah(int angka) {
-        return String.format("Rp%,d", angka).replace(',', '.');
+        riwayat.simpan(pelanggan + ";" + keranjang.size() + " buku;" + Rupiah.format(bayar));
+        email.kirim(alamatEmail, "Terima kasih " + pelanggan + ", total bayar " + Rupiah.format(bayar));
     }
 }
 

@@ -7,20 +7,7 @@ class Toko {
         keranjang.tambah(buku);
     }
 
-    String namaMetode(String metode) {
-        if (metode.equals("TUNAI")) return "Tunai";
-        if (metode.equals("TRANSFER")) return "Transfer (+Rp2.500)";
-        if (metode.equals("EWALLET")) return "E-Wallet (diskon 2%)";
-        return "?";
-    }
-
-    int totalBayar(String metode, int total) {
-        if (metode.equals("TRANSFER")) return total + 2500;
-        if (metode.equals("EWALLET")) return total * 98 / 100;
-        return total;
-    }
-
-    void checkout(String pelanggan, String alamatEmail, String metode) {
+    void checkout(String pelanggan, String alamatEmail, MetodeBayar metode) {
         System.out.println("================ STRUK =================");
         System.out.println("Pelanggan : " + pelanggan);
         for (Buku b : keranjang.getIsi()) {
@@ -30,10 +17,10 @@ class Toko {
             System.out.println("  Harga akhir : " + Rupiah.format(b.hargaAkhir()));
         }
         int total = keranjang.totalBelanja();
-        int bayar = totalBayar(metode, total);
+        int bayar = metode.totalBayar(total);
         System.out.println("-----------------------------------------");
         System.out.println("Total belanja : " + Rupiah.format(total));
-        System.out.println("Metode bayar  : " + namaMetode(metode));
+        System.out.println("Metode bayar  : " + metode.nama());
         System.out.println("Total bayar   : " + Rupiah.format(bayar));
         System.out.println("Berat kiriman : " + keranjang.totalBerat() + " gram");
         System.out.println("-------------- LINK UNDUH ---------------");
@@ -54,6 +41,6 @@ public class TokoBukuKotor {
         toko.tambah(new BukuCetak("Algoritma Dasar", "Jane Smith", 95000, 400));
         toko.tambah(new BukuDigital("Belajar OOP", "Ani Wijaya", 80000, 12.5));
         toko.tambah(new BukuAudio("Kisah Programmer", "Budi Santoso", 60000, 240));
-        toko.checkout("Sari", "sari@mail.com", "EWALLET");
+        toko.checkout("Sari", "sari@mail.com", new EWallet());
     }
 }
